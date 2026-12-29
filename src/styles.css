@@ -1,0 +1,189 @@
+:root {
+  --ink: #1d2b25;
+  --muted: #55645d;
+  --paper: #f5f2e9;
+  --card: #fffdf7;
+  --line: #d3d0c2;
+  --green: #23513f;
+  --right: #e0eedf;
+  --wrong: #fbe5d6;
+  color: var(--ink);
+  background: var(--paper);
+  font: 1.0625rem/1.5 system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.25rem;
+}
+
+header,
+.status,
+.scores li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+header {
+  align-items: center;
+}
+
+.brand {
+  color: var(--green);
+  font-weight: 700;
+}
+
+main {
+  margin: 2rem 0;
+  padding: clamp(1.25rem, 5vw, 2.5rem);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+h1:focus {
+  outline: none;
+}
+
+p {
+  margin: 0 0 1.5rem;
+}
+
+.status {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+
+fieldset {
+  display: grid;
+  gap: 0.75rem;
+  min-width: 0;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  border: 0;
+}
+
+label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+label:has(input:checked) {
+  border-color: var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+
+fieldset:disabled label {
+  cursor: default;
+}
+
+input {
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--green);
+}
+
+.feedback {
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+}
+
+.right {
+  background: var(--right);
+}
+
+.wrong {
+  background: var(--wrong);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+button {
+  padding: 0.625rem 1.25rem;
+  color: #fff;
+  background: var(--green);
+  border: 1px solid var(--green);
+  border-radius: 0.5rem;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+button.secondary,
+button.link {
+  color: var(--green);
+  background: transparent;
+}
+
+button.link {
+  padding: 0.5rem;
+  border-color: transparent;
+}
+
+button:hover:not(:disabled) {
+  text-decoration: underline;
+}
+
+:is(button, input):focus-visible {
+  outline: 3px solid #c98a1b;
+  outline-offset: 2px;
+}
+
+.scores {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.scores li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+time,
+footer {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+footer {
+  margin-top: auto;
+  overflow-wrap: anywhere;
+}

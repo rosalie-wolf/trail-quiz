@@ -1,0 +1,20 @@
+# Dependencies and build output
+node_modules/
+dist/
+
+# Secrets and local settings
+.env
+.env.*
+.vercel/
+.claude/
+
+# Personal notes
+PROGRESS.md
+*course*.md
+*course*.pdf
+*course*.docx
+*course*.html
+
+# System files
+.DS_Store
+*.log
