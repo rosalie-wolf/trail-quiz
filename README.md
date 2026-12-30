@@ -1,6 +1,6 @@
 # Trail Quiz
 
-A small quiz about staying safe on a hike. It runs entirely in the browser.
+A short quiz about staying safe on a hike. It runs entirely in the browser.
 
 ## What it does
 
