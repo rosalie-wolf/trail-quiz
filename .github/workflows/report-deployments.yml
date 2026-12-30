@@ -1,0 +1,68 @@
+name: Report deployment
+on:
+  repository_dispatch:
+    types: [vercel.deployment.success]
+
+permissions:
+  contents: read
+  deployments: write
+  pull-requests: read
+
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { url, git } = context.payload.client_payload;
+            const branch = git.ref.replace("refs/heads/", "");
+            const { owner, repo } = context.repo;
+
+            // Which open pull request is this branch for? It may have been
+            // pushed moments before its pull request was opened, so wait.
+            async function findPullRequest() {
+              for (let attempt = 0; attempt < 30; attempt++) {
+                const { data } = await github.rest.pulls.list({
+                  owner, repo, state: "open", head: `${owner}:${branch}`,
+                });
+                if (data.length > 0) {
+                  // GitHub needs a moment to link a new pull request to its
+                  // commit. QA Wolf skips the deployment if it can't see that link.
+                  const age = Date.now() - new Date(data[0].created_at);
+                  if (age < 60_000) await new Promise((resolve) => setTimeout(resolve, 60_000 - age));
+                  return data[0].number;
+                }
+                await new Promise((resolve) => setTimeout(resolve, 10_000));
+              }
+            }
+
+            let environment;
+            if (branch === "main") environment = "production";
+            else if (branch === "staging") environment = "staging";
+            else {
+              const number = await findPullRequest();
+              if (!number) {
+                core.notice(`No open pull request for ${branch}. Open one, then re-run this job.`);
+                return;
+              }
+              environment = `preview/pr-${number}`;
+            }
+
+            const deployment = await github.rest.repos.createDeployment({
+              owner, repo,
+              ref: git.sha,
+              environment,
+              transient_environment: environment.startsWith("preview/"),
+              production_environment: environment === "production",
+              auto_merge: false,
+              required_contexts: [],
+            });
+            await github.rest.repos.createDeploymentStatus({
+              owner, repo,
+              deployment_id: deployment.data.id,
+              state: "success",
+              environment_url: url.startsWith("http") ? url : `https://${url}`,
+            });
+            core.notice(`Reported ${environment} at ${url}`);
